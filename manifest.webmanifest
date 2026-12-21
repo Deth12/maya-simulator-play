@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "MAYA — прогулка с Майей",
+  "short_name": "MAYA",
+  "description": "Прогулка с Майей",
+  "start_url": "./?mode=play",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#e9eadb",
+  "theme_color": "#365747",
+  "icons": [
+    {"src": "./icons/maya-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/maya-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

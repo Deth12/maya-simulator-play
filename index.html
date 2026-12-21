@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#365747"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="MAYA"/>
+  <link rel="manifest" href="/maya-simulator-play/manifest.webmanifest"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/maya-simulator-play/icons/maya-192.png"/>
+  <link rel="apple-touch-icon" href="/maya-simulator-play/icons/maya-180.png"/>
+  <title>MAYA — прогулка с Майей</title>
+  <script type="module" crossorigin src="/maya-simulator-play/assets/index-SPxUY3mx.js"></script>
+  <link rel="stylesheet" crossorigin href="/maya-simulator-play/assets/index-BXULdGU3.css">
+</head>
+<body>
+<main id="app">
+  <header class="app-header">
+    <a class="wordmark" href="./" aria-label="MAYA, начало">MAYA<span>●</span></a>
+    <nav class="page-nav" aria-label="Разделы проекта">
+      <button id="page-game" type="button" aria-pressed="true">Игра</button>
+      <button id="page-ui-library" type="button" aria-pressed="false" aria-label="Библиотека компонентов"><span class="nav-full">Библиотека компонентов</span><span class="nav-compact" aria-hidden="true">Компоненты</span></button>
+    </nav>
+    <button id="install-app" type="button" hidden>Установить</button>
+    <button id="game-mode-enter" type="button">Играть</button>
+    <button id="sandbox-toggle" type="button" aria-controls="debug-panel" aria-expanded="false">Песочница</button>
+  </header>
+  <aside class="sidebar" id="debug-panel" aria-label="Параметры песочницы">
+    <div class="sandbox-heading"><span>Песочница</span></div>
+    <div class="sandbox-tabs" id="sandbox-tabs" role="tablist" aria-label="Категории параметров"></div>
+    <div class="sandbox-content">
+      <div id="debug-fields"></div>
+      <section id="sandbox-bindings" role="tabpanel" hidden>
+        <p class="binding-intro">Нажми на клавишу и назначь новую.</p><div id="binding-fields"></div>
+        <p id="binding-status" role="status" class="binding-intro"></p><button id="binding-reset" type="button">Сбросить управление</button>
+      </section>
+      <section id="sandbox-performance" role="tabpanel" hidden>
+        <div id="gamepad-status" class="gamepad-status" role="status" aria-live="polite" hidden></div>
+        <div class="performance" aria-label="Производительность игры">
+          <span title="Кадров в секунду"><strong id="perf-fps">—</strong> FPS</span>
+          <span title="Средний интервал между кадрами"><strong id="perf-frame">—</strong> мс/кадр</span>
+          <span title="Число вызовов отрисовки сцены за кадр"><strong id="perf-calls">—</strong> отрисовок</span>
+          <label class="fps-setting" for="fps-limit">Лимит FPS <select id="fps-limit" aria-label="Лимит частоты кадров"><option value="30">30</option><option value="60" selected>60</option><option value="120">120</option></select></label>
+        </div>
+        <p id="offline-status" class="binding-intro" role="status">Офлайн-запуск: проверка…</p>
+        <label class="control-hints-setting" for="control-hints">
+          Обучающие подсказки
+          <select id="control-hints">
+            <option value="auto">Авто</option>
+            <option value="keyboard">Клавиатура</option>
+            <option value="gamepad">DualSense</option>
+            <option value="touch">Касание</option>
+            <option value="off">Скрыть</option>
+          </select>
+        </label>
+        <label class="control-hints-setting" for="action-device">
+          Подсказка кнопки действия
+          <select id="action-device">
+            <option value="auto">Авто</option>
+            <option value="keyboard">Клавиатура</option>
+            <option value="gamepad">DualSense</option>
+            <option value="touch">Касание</option>
+          </select>
+        </label>
+        <label class="feedback-setting"><input id="sound-feedback" type="checkbox" checked/> Звуки действий</label>
+        <p id="sound-status" class="binding-intro" role="status">Звук: ожидает действие</p>
+        <label class="feedback-setting"><input id="vibration-feedback" type="checkbox"/> Вибрация (если доступна)</label>
+        <label class="control-hints-setting" for="park-time">
+          Время суток
+          <select id="park-time">
+            <option value="auto">Авто · меняется с прогулкой</option>
+            <option value="morning">Утро</option>
+            <option value="day">День</option>
+            <option value="dusk">Закат</option>
+          </select>
+        </label>
+        <label class="control-hints-setting" for="park-weather">
+          Погода
+          <select id="park-weather">
+            <option value="auto">Авто · меняется с прогулкой</option>
+            <option value="clear">Ясно</option>
+            <option value="cloudy">Пасмурно</option>
+          </select>
+        </label>
+        <label class="control-hints-setting" for="map-variant">
+          Вариант карты <small>Применится в следующей прогулке</small>
+          <select id="map-variant">
+            <option value="0">Знакомая поляна</option>
+            <option value="1">Берёзовый круг</option>
+            <option value="2">Луговая тропа</option>
+            <option value="3">Лесная опушка</option>
+            <option value="4">Тихий сад</option>
+          </select>
+        </label>
+        <details class="asset-credits">
+          <summary>О моделях</summary>
+          <p>Майя и набор поляны созданы для игры в Blender.</p>
+          <p>Модель «Beagle» из предыдущей версии — <a href="https://vinish.dev/free-3d-models/dogs" target="_blank" rel="noopener noreferrer">vinish.dev</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+        </details>
+      </section>
+      <section id="sandbox-finds" role="tabpanel" hidden><details id="library" class="library" open><summary>Находки <span>14 видов</span></summary><div id="library-items" class="library-items"></div></details></section>
+      <button id="debug-reset" type="button">Вернуть значения по умолчанию</button>
+    </div>
+  </aside>
+  <div id="viewport" aria-label="Большая 3D-поляна с собакой Майей" tabindex="-1">
+    <button id="game-mode-exit" type="button" hidden aria-label="Выйти из игрового режима">↙ <span>Выйти</span></button>
+    <p id="game-mode-message" role="status" hidden></p>
+    <section id="search-status" class="game-status" aria-label="Текущее задание"></section>
+    <div id="map-hud" class="map-hud"></div>
+    <div class="actions"><button id="sniff" class="action-sniff" type="button" aria-pressed="false">Нюхать <span class="action-hints"><span id="sniff-key">Пробел</span><span class="pad-trigger">R2</span></span></button><button id="run" type="button" aria-pressed="false">Бег <span class="action-hints"><span id="run-key">Shift</span><span class="pad-stick" aria-label="Левый стик">L</span></span></button><button id="reset" type="button" title="Начать прогулку заново">↺ <span>Заново</span></button></div>
+    <div id="joystick" role="group" aria-label="Виртуальный джойстик: перетащите для движения"><div id="stick"></div></div>
+  </div>
+  <section id="ui-library-page" aria-labelledby="ui-library-title" hidden>
+    <div class="component-heading"><div><span class="status-eyebrow">MAYA / UI</span><h1 id="ui-library-title">Библиотека компонентов</h1><p>Компоненты интерфейса и их состояния.</p></div></div><div id="tooltip-gallery"></div>
+  </section>
+  <p id="install-message" role="status" hidden></p>
+  <p id="error" role="alert" hidden></p>
+</main>
+</body>
+</html>
