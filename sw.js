@@ -10,6 +10,9 @@ self.addEventListener('install', event => {
       .map(match => new URL(match[1], self.registration.scope).href)
       .filter(url => new URL(url).origin === self.location.origin);
     await cache.addAll(resources);
+    const fonts = await Promise.all(resources.filter(url => url.endsWith('.css')).map(async url =>
+      [...(await (await cache.match(url)).text()).matchAll(/url\(["']?([^"')]+\.woff2)/g)].map(match => new URL(match[1], url).href)));
+    await cache.addAll(fonts.flat());
   })());
 });
 self.addEventListener('activate', event => {
