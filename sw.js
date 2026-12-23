@@ -1,6 +1,6 @@
 /* Cache only this game's shell; network remains authoritative whenever available. */
 const CACHE = `maya-shell-v3:${new URL(self.registration.scope).pathname}`;
-const SHELL = ['./', './manifest.webmanifest', './icons/maya-192.png', './icons/maya-512.png', './icons/maya-180.png', './assets/maya.glb', './assets/meadow.glb'];
+const SHELL = ['./', './manifest.webmanifest', './icons/maya-192.png', './icons/maya-512.png', './icons/maya-180.png', './assets/maya.glb', './assets/owner.glb', './assets/meadow.glb', './assets/things.glb', './assets/animals.glb'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
