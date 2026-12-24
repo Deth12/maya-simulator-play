@@ -1,10 +1,12 @@
 /* Cache only this game's shell; network remains authoritative whenever available. */
 const CACHE = `maya-shell-v3:${new URL(self.registration.scope).pathname}`;
 const SHELL = ['./', './manifest.webmanifest', './icons/maya-192.png', './icons/maya-512.png', './icons/maya-180.png', './assets/maya.glb', './assets/owner.glb', './assets/meadow.glb', './assets/things.glb', './assets/animals.glb'];
+// A model's address carries the build, and the cache keeps one copy of each model.
+const keyOf = request => new URL(request.url).pathname.endsWith('.glb') ? request.url.split('?')[0] : request;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(SHELL);
+    await cache.addAll(SHELL.map(url => new Request(url, {cache:'reload'})));
     const html = await (await cache.match('./')).text();
     const resources = [...html.matchAll(/\b(?:src|href)="([^"]+\.(?:js|css))"/g)]
       .map(match => new URL(match[1], self.registration.scope).href)
@@ -30,11 +32,11 @@ self.addEventListener('fetch', event => {
     try {
       const response = await fetch(request);
       if (response.ok && response.type === 'basic') {
-        try { await cache.put(request, response.clone()); } catch { /* Network responses still work if storage is unavailable. */ }
+        try { await cache.put(keyOf(request), response.clone()); } catch { /* Network responses still work if storage is unavailable. */ }
       }
       return response;
     } catch (error) {
-      const cached = await cache.match(request, {ignoreVary:true}) || (request.mode === 'navigate' ? await cache.match('./', {ignoreVary:true}) : undefined);
+      const cached = await cache.match(keyOf(request), {ignoreVary:true}) || (request.mode === 'navigate' ? await cache.match('./', {ignoreVary:true}) : undefined);
       if (cached) return cached;
       throw error;
     }
