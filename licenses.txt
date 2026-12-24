@@ -146,5 +146,7 @@ audio/leash-*.m4a: cut from "Belt buckle" (s0575), BigSoundBank.com, CC0 1.0.
 audio/pigeon.m4a: "Flight of a pigeon" (s0840), BigSoundBank.com, CC0 1.0.
 audio/paws-*, dirt-*, dig-*, chew-*, shake-*, score, bank (.m4a): generated for this game with
 Stable Audio 3 Small SFX.
-audio/warning.m4a, watch.m4a, caught.m4a, chase.m4a: synthesised for this game.
+audio/gate.m4a, mark.m4a: generated with Stable Audio 3 Small SFX.
+audio/warning, watch, caught, chase, pet, jump, letter, choose, reveal, pick, finished, taken, collect, roll, mail, arrived (.m4a):
+synthesised for this game.
 Powered by Stability AI.
