@@ -139,3 +139,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+== Sounds ==
+audio/run-*.m4a: cut from "Steps in the grass, quick" (s1254), BigSoundBank.com, CC0 1.0.
+audio/leash-*.m4a: cut from "Belt buckle" (s0575), BigSoundBank.com, CC0 1.0.
+audio/pigeon.m4a: "Flight of a pigeon" (s0840), BigSoundBank.com, CC0 1.0.
+audio/paws-*, dirt-*, dig-*, chew-*, shake-*, score, bank (.m4a): generated for this game with
+Stable Audio 3 Small SFX.
+audio/warning.m4a, watch.m4a, caught.m4a, chase.m4a: synthesised for this game.
+Powered by Stability AI.
