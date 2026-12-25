@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/maya-simulator-play/icons/maya-192.png"/>
   <link rel="apple-touch-icon" href="/maya-simulator-play/icons/maya-180.png"/>
   <title>MAYA — прогулка с Майей</title>
-  <script type="module" crossorigin src="/maya-simulator-play/assets/index-C75jB9Vn.js"></script>
-  <link rel="stylesheet" crossorigin href="/maya-simulator-play/assets/index-CEIWbDW9.css">
+  <script type="module" crossorigin src="/maya-simulator-play/assets/index-D0NgRTG1.js"></script>
+  <link rel="stylesheet" crossorigin href="/maya-simulator-play/assets/index-xF14xsic.css">
 </head>
 <body>
 <main id="app">
@@ -120,5 +120,9 @@
   <p id="install-message" role="status" hidden></p>
   <p id="error" role="alert" hidden></p>
 </main>
+<script>
+  // Before anything loads, so that going from place to place never shows the sandbox.
+  if (/[?&]mode=play/.test(location.search) || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) document.getElementById('app').classList.add('game-mode');
+</script>
 </body>
 </html>
