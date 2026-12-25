@@ -12,6 +12,16 @@ self.addEventListener('install', event => {
       .map(match => new URL(match[1], self.registration.scope).href)
       .filter(url => new URL(url).origin === self.location.origin);
     await cache.addAll(resources);
+    // The walk and the flat are loaded by name from the first script, so follow the names it holds.
+    for (const url of resources) {
+      if (!url.endsWith('.js')) continue;
+      const parts = [...(await (await cache.match(url)).text()).matchAll(/["'`](\.\/|\/?(?:[\w-]+\/)*assets\/)([\w.-]+\.(?:js|css))["'`]/g)]
+        .map(match => new URL(match[1] === './' ? match[1]+match[2] : `assets/${match[2]}`, match[1] === './' ? url : self.registration.scope).href)
+        .filter(part => !resources.includes(part));
+      const fresh = [...new Set(parts)];
+      await cache.addAll(fresh);
+      resources.push(...fresh);
+    }
     const fonts = await Promise.all(resources.filter(url => url.endsWith('.css')).map(async url =>
       [...(await (await cache.match(url)).text()).matchAll(/url\(["']?([^"')]+\.woff2)/g)].map(match => new URL(match[1], url).href)));
     await cache.addAll(fonts.flat());
