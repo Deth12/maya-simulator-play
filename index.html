@@ -15,10 +15,10 @@
   <style>
     html { background:#1d2914; }
     #viewport:not(:has(canvas)) { background:#1d2914 !important; }
-    #viewport:not(:has(canvas)) > :not(.loading-screen) { visibility:hidden; }
+    #viewport:not(:has(canvas)) > :not(.loading-screen, .scene-menu) { visibility:hidden; }
   </style>
-  <script type="module" crossorigin src="/maya-simulator-play/assets/index-e0-l_uIp.js"></script>
-  <link rel="stylesheet" crossorigin href="/maya-simulator-play/assets/index-D8jlrNRZ.css">
+  <script type="module" crossorigin src="/maya-simulator-play/assets/index-uj4CY58-.js"></script>
+  <link rel="stylesheet" crossorigin href="/maya-simulator-play/assets/index-Cgg1dOF6.css">
 </head>
 <body>
 <main id="app">
@@ -128,7 +128,7 @@
 </main>
 <script>
   // Before anything loads, so that going from place to place never shows the sandbox.
-  if (/[?&]mode=play/.test(location.search) || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) document.getElementById('app').classList.add('game-mode');
+  if (/[?&](mode=play|walk=menu)/.test(location.search) || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) document.getElementById('app').classList.add('game-mode');
 </script>
 </body>
 </html>
